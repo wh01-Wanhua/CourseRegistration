@@ -3,45 +3,155 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>臺北市萬華區居家托育服務中心｜在職課程報名系統（雲端同步版）</title>
+  <title>臺北市萬華區居家托育服務中心｜在職課程報名系統</title>
   <style>
     :root {
-      --bg: #f6f7f4; --surface: #fff; --sage: #4f6d5a; --sage-dark: #3b5344;
-      --sage-light: #e8efe9; --ink: #222824; --muted: #5d6962; --border: #d9e0da;
-      --warn-bg: #fff8e7; --warn-border: #e5c36a; --danger: #b43b3b; --ok: #2e6f4e;
+      --bg: #f6f7f4;
+      --surface: #ffffff;
+      --sage: #4f6d5a;
+      --sage-dark: #3b5344;
+      --sage-light: #e8efe9;
+      --ink: #222824;
+      --muted: #5d6962;
+      --border: #d9e0da;
+      --warn-bg: #fff8e7;
+      --warn-border: #e5c36a;
+      --danger: #b43b3b;
+      --ok: #2e6f4e;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Noto Sans TC", "PingFang TC", sans-serif; background: var(--bg); color: var(--ink); }
-    header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-    .header-inner { max-width: 1160px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
     .brand h1 { margin: 0; font-size: 1.15rem; color: var(--sage-dark); }
     .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
-    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    button { cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 7px 13px; border-radius: 8px; font-size: 0.88rem; }
+    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      transition: 0.15s ease;
+    }
+    button:hover:not(:disabled) { background: var(--sage-light); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     button.primary { background: var(--sage); color: #fff; border-color: var(--sage); }
+    button.primary:hover:not(:disabled) { background: var(--sage-dark); }
     button.danger { color: var(--danger); border-color: #e3b4b4; }
     button.active { background: var(--sage-light); border-color: var(--sage); color: var(--sage-dark); font-weight: 600; }
     main { max-width: 1160px; margin: 24px auto; padding: 0 20px 60px; }
-    .notice { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; }
-    .section-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-    .section-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .section-header h2 { margin: 0; font-size: 1.15rem; color: var(--sage-dark); }
     .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
-    .course-card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fcfdfb; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.8rem; background: var(--sage-light); color: var(--sage-dark); font-weight: 600; }
+    .course-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fcfdfb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
     .meta { font-size: 0.88rem; color: var(--muted); }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     label { display: block; font-size: 0.88rem; margin-bottom: 4px; font-weight: 600; }
-    input, select, textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: left; }
     th { background: var(--sage-light); color: var(--sage-dark); }
     .action-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-    .modal-backdrop.open { display: flex; }
-    .modal { background: var(--surface); border-radius: 12px; max-width: 540px; width: 100%; padding: 22px; max-height: 90vh; overflow-y: auto; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      pointer-events: auto;
+      visibility: visible;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: 12px;
+      max-width: 540px;
+      width: 100%;
+      padding: 22px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
     .msg { padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 0.92rem; }
-    .msg.ok { background: #e7f4ec; color: var(--ok); }
-    .msg.err { background: #fdeaea; color: var(--danger); }
+    .msg.ok { background: #e7f4ec; color: var(--ok); border: 1px solid #b6dec5; }
+    .msg.err { background: #fdeaea; color: var(--danger); border: 1px solid #f0bcbc; }
     .hidden { display: none; }
   </style>
 </head>
@@ -50,19 +160,19 @@
     <div class="header-inner">
       <div class="brand">
         <h1>臺北市萬華區居家托育服務中心｜在職課程報名系統</h1>
-        <p>Google Sheets 跨裝置同步版（僅「基本救命術」與「第六類及第九類」）</p>
+        <p id="mode-subtitle">僅提供「基本救命術」與「第六類及第九類」課程線上報名與查詢</p>
       </div>
       <div class="nav-group">
-        <button id="nav-courses" class="active" onclick="switchView('courses')">課程報名</button>
-        <button id="nav-lookup" onclick="switchView('lookup')">我的報名查詢</button>
-        <button id="nav-admin" class="hidden" onclick="switchView('admin')">中心管理後台</button>
-        <button id="auth-btn" class="primary" onclick="openAuthModal()">中心工作人員登入</button>
+        <button type="button" id="nav-courses" class="active" data-view="courses">課程報名</button>
+        <button type="button" id="nav-lookup" data-view="lookup">我的報名查詢</button>
+        <button type="button" id="nav-admin" class="hidden" data-view="admin">中心管理後台</button>
+        <button type="button" id="auth-btn" class="primary">中心工作人員登入</button>
       </div>
     </div>
   </header>
 
   <main>
-    <div id="global-status" class="msg ok" style="display:none;"></div>
+    <div id="global-status" class="notice" style="display:none;"></div>
 
     <section id="view-courses">
       <div class="section-card">
@@ -76,95 +186,4 @@
       <div class="section-card">
         <div class="section-header">
           <h2>二、第六類及第九類課程報名區塊</h2>
-          <div class="action-row">
-            <button class="active" id="filter-all" onclick="setCatFilter('ALL')">全部</button>
-            <button id="filter-6" onclick="setCatFilter('第六類')">第六類</button>
-            <button id="filter-9" onclick="setCatFilter('第九類')">第九類</button>
-          </div>
-        </div>
-        <div class="notice"><strong>注意事項：</strong>一整年只能選其中一類的一堂課，若去年已經上第六類、則今年要選第九類。</div>
-        <div class="course-grid" id="cat69-list"></div>
-      </div>
-    </section>
-
-    <section id="view-lookup" class="hidden">
-      <div class="section-card">
-        <h2>我的報名查詢與修改</h2>
-        <div class="grid-2">
-          <div><label>身分證字號</label><input id="lookup-id" maxlength="10" oninput="this.value=this.value.toUpperCase()" /></div>
-          <div><label>聯絡電話</label><input id="lookup-phone" /></div>
-        </div>
-        <div style="margin-top:12px;"><button class="primary" onclick="runLookup()">查詢報名紀錄</button></div>
-        <div id="lookup-feedback" style="margin-top:12px;"></div>
-        <div id="lookup-results"></div>
-      </div>
-    </section>
-
-    <section id="view-admin" class="hidden">
-      <div class="section-card">
-        <div class="section-header">
-          <h2>中心工作人員管理後台</h2>
-          <div class="action-row">
-            <button class="primary" onclick="openCourseModal()">＋ 新增課程</button>
-            <button onclick="exportAllCSV()">匯出全館總覽 CSV</button>
-            <button class="danger" onclick="logoutAdmin()">登出</button>
-          </div>
-        </div>
-        <div class="action-row" style="margin-bottom:14px;">
-          <button id="admin-tab-courses" class="active" onclick="switchAdminTab('courses')">課程與單堂名單</button>
-          <button id="admin-tab-settings" onclick="switchAdminTab('settings')">規則設定與密碼修改</button>
-        </div>
-
-        <div id="admin-panel-courses">
-          <div style="overflow-x:auto;">
-            <table>
-              <thead><tr><th>類別</th><th>課程名稱</th><th>日期／時間</th><th>選課期間</th><th>正取／候補</th><th>操作與匯出</th></tr></thead>
-              <tbody id="admin-course-tbody"></tbody>
-            </table>
-          </div>
-          <div class="section-header" style="margin-top:24px;">
-            <h3>報名名單檢視</h3>
-            <div class="action-row">
-              <select id="admin-reg-course-filter" style="width:auto;min-width:240px;" onchange="renderAdminRegs()">
-                <option value="ALL">全部課程</option>
-              </select>
-              <button onclick="exportSelectedCourseCSV()">匯出目前篩選名單 CSV</button>
-            </div>
-          </div>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead><tr><th>課程名稱</th><th>類別</th><th>姓名</th><th>身分證字號</th><th>聯絡電話</th><th>狀態</th><th>管理</th></tr></thead>
-              <tbody id="admin-reg-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="admin-panel-settings" class="hidden">
-          <div class="grid-2">
-            <div class="section-card">
-              <h3>基本救命術限報設定</h3>
-              <label>同一位保母可報名堂數上限</label>
-              <input type="number" id="setting-bls-limit" min="1" max="10" value="1" />
-              <div style="margin-top:12px;"><button class="primary" onclick="saveSettings()">儲存規則設定</button></div>
-              <div id="settings-msg"></div>
-            </div>
-            <div class="section-card">
-              <h3>修改工作人員後台密碼</h3>
-              <label>目前密碼</label><input type="password" id="pwd-old" />
-              <label style="margin-top:8px;">新密碼（至少 6 碼）</label><input type="password" id="pwd-new" />
-              <label style="margin-top:8px;">確認新密碼</label><input type="password" id="pwd-confirm" />
-              <div style="margin-top:12px;"><button class="primary" onclick="changeAdminPassword()">更新後台密碼</button></div>
-              <div id="pwd-msg"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 登入 Modal -->
-  <div id="auth-modal" class="modal-backdrop">
-    <div class="modal">
-      <h3>中心工作人員登入</h3>
-      <label>管理密碼</label>
-      <input
+          <div class="action-row
